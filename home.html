@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Streamify - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Streamify</h1>
+        <div class="header-right">
+            <div class="welcome-user">Bem-vindo, {{ usuario }}!</div>
+            <input type="text" id="search" placeholder="Pesquisar filmes...">
+        </div>
+    </header>
+    <main>
+
+        <section>
+            <h2>Populares</h2>
+            <div class="cards-container">
+                <!-- Coloque links de trailers reais -->
+                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie1.jpg') }}" alt="Filme 1">
+                    <span>The Matrix</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=EXeTwQWrcwY" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie2.jpg') }}" alt="Filme 2">
+                    <span>Jurassic Park</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=5PSNL1qE6VY" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie3.jpg') }}" alt="Filme 3">
+                    <span>Avatar</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=8ugaeA-nMTc" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie4.jpg') }}" alt="Filme 4">
+                    <span>Avengers: Endgame</span>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Lançamentos</h2>
+            <div class="cards-container">
+                <a href="https://www.youtube.com/watch?v=4Zk9B7fJk0U" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie5.jpg') }}" alt="Filme 5">
+                    <span>Stranger Things</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=0J2QdDbelmY" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie6.jpg') }}" alt="Filme 6">
+                    <span>The Witcher</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=_Z3QKkl1WyM" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie7.jpg') }}" alt="Filme 7">
+                    <span>Spider‑Man</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=tbPpY9JeOwc" target="_blank" class="card">
+                    <img src="{{ url_for('static', filename='movies/movie8.jpg') }}" alt="Filme 8">
+                    <span>Star Wars</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('search');
+        const cards = document.querySelectorAll('.cards-container .card');
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            cards.forEach(card => {
+                const title = card.querySelector('span').textContent.toLowerCase();
+                card.style.display = title.includes(query) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

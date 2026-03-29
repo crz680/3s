@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Streamify - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Streamify</h1>
+            <p>Entre para continuar</p>
+            <form action="/login" method="post">
+                <input type="text" name="usuario" placeholder="Usuário" required>
+                <input type="password" name="senha" placeholder="Senha" required>
+                <button class="btn" type="submit">Entrar</button>
+            </form>
+            <div class="signup-text">
+                Não tem uma conta? <a href="/signup">Cadastre-se</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
